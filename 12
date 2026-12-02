@@ -1,0 +1,105 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    char data;
+    struct node *left;
+    struct node *right;
+};
+
+/* Create a new AST node */
+struct node* newnode(char data, struct node *left, struct node *right)
+{
+    struct node *p = (struct node*)malloc(sizeof(struct node));
+
+    p->data = data;
+    p->left = left;
+    p->right = right;
+
+    return p;
+}
+
+/* Generate machine code */
+void generate(struct node *root)
+{
+    if(root == NULL)
+        return;
+
+    if(root->left == NULL && root->right == NULL)
+    {
+        printf("LOAD %c\n", root->data);
+        return;
+    }
+
+    generate(root->left);
+    printf("STORE R1\n");
+
+    generate(root->right);
+    printf("STORE R2\n");
+
+    if(root->data == '+')
+        printf("ADD R1, R2\n");
+
+    else if(root->data == '-')
+        printf("SUB R1, R2\n");
+
+    else if(root->data == '*')
+        printf("MUL R1, R2\n");
+
+    else if(root->data == '/')
+        printf("DIV R1, R2\n");
+}
+
+int main()
+{
+    /*
+          +
+         / \
+        a   *
+           / \
+          b   c
+    */
+
+    struct node *a = newnode('a', NULL, NULL);
+    struct node *b = newnode('b', NULL, NULL);
+    struct node *c = newnode('c', NULL, NULL);
+
+    struct node *mul = newnode('*', b, c);
+    struct node *root = newnode('+', a, mul);
+
+    printf("Machine Code:\n");
+
+    generate(root);
+
+    return 0;
+}
+
+
+
+
+commands 
+
+
+
+sudo apt update
+sudo apt install build-essential -y
+
+
+
+output 
+
+
+
+Machine Code:
+LOAD a
+STORE R1
+LOAD b
+STORE R1
+STORE R2
+LOAD c
+STORE R2
+MUL R1, R2
+STORE R2
+ADD R1, R2
