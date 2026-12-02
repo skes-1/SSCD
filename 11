@@ -1,0 +1,144 @@
+
+#include <stdio.h>
+#include <string.h>
+
+char stack[30], input[30];
+int top = -1, i = 0;
+
+char precedence[6][6] = {
+    /*      +   *   i   (   )   $ */
+    /* + */ {'>', '<', '<', '<', '>', '>'},
+    /* * */ {'>', '>', '<', '<', '>', '>'},
+    /* i */ {'>', '>', 'x', 'x', '>', '>'},
+    /* ( */ {'<', '<', '<', '<', '=', 'x'},
+    /* ) */ {'>', '>', 'x', 'x', '>', '>'},
+    /* $ */ {'<', '<', '<', '<', 'x', '='}
+};
+
+int index(char symbol)
+{
+    switch(symbol)
+    {
+        case '+': return 0;
+        case '*': return 1;
+        case 'i': return 2;
+        case '(': return 3;
+        case ')': return 4;
+        case '$': return 5;
+    }
+    return -1;
+}
+
+void push(char symbol)
+{
+    stack[++top] = symbol;
+    stack[top + 1] = '\0';
+}
+
+char pop()
+{
+    char symbol = stack[top--];
+    stack[top + 1] = '\0';
+    return symbol;
+}
+
+char topTerminal()
+{
+    int j = top;
+
+    while(j >= 0)
+    {
+        if(stack[j] == '+' || stack[j] == '*' ||
+           stack[j] == 'i' || stack[j] == '(' ||
+           stack[j] == ')' || stack[j] == '$')
+            return stack[j];
+
+        j--;
+    }
+
+    return '$';
+}
+
+int main()
+{
+    char a, b;
+    int r1, r2;
+
+    printf("Enter the input string: ");
+    scanf("%29s", input);
+
+    strcat(input, "$");
+
+    push('$');
+
+    printf("\nStack\tInput\tAction\n");
+
+    while(1)
+    {
+        a = topTerminal();
+        b = input[i];
+
+        r1 = index(a);
+        r2 = index(b);
+
+        if(r1 < 0 || r2 < 0)
+        {
+            printf("\nInvalid string\n");
+            break;
+        }
+
+        if(a == '$' && b == '$')
+        {
+            printf("%s\t%s\tAccept\n", stack, input + i);
+            break;
+        }
+
+        if(precedence[r1][r2] == '<' ||
+           precedence[r1][r2] == '=')
+        {
+            push(b);
+            i++;
+
+            printf("%s\t%s\tShift\n", stack, input + i);
+        }
+        else if(precedence[r1][r2] == '>')
+        {
+            pop();
+
+            printf("%s\t%s\tReduce\n", stack, input + i);
+        }
+        else
+        {
+            printf("\nInvalid string\n");
+            break;
+        }
+    }
+
+    return 0;
+}
+
+
+
+command 
+
+
+gcc operator.c -o operator
+./operator
+
+
+output 
+
+Enter the input string: i+i*i
+
+Stack       Input       Action
+$i          +i*i$       Shift
+$           +i*i$       Reduce
+$+          i*i$        Shift
+$+i         *i$         Shift
+$+          *i$         Reduce
+$+*         i$          Shift
+$+*i        $           Shift
+$+*         $           Reduce
+$+          $           Reduce
+$           $           Reduce
+$           $           Accept
