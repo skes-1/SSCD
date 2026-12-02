@@ -1,0 +1,94 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int extract(char s[], int i, char d[])
+{
+    int k = 0;
+
+    while (s[i] != '(')
+        i++;
+
+    while (s[i] != ')')
+        d[k++] = s[i++];
+
+    d[k++] = ')';
+    d[k] = '\0';
+
+    return i;
+}
+
+void gen(char B[], char S1[], char S2[], int e)
+{
+    int Bt = 101, Bf = 102, Sn = 103;
+
+    printf("\n\tif %s goto %d", B, Bt);
+    printf("\n\tgoto %d", Bf);
+    printf("\n%d:%s", Bt, S1);
+
+    if (!e)
+    {
+        printf("\n%d\n", Bf);
+    }
+    else
+    {
+        printf("\n\tgoto %d", Sn);
+        printf("\n%d:%s", Bf, S2);
+        printf("\n%d\n", Sn);
+    }
+}
+
+int main()
+{
+    char stmt[60], B[30], S1[30], S2[30];
+    int i = 2, flag = 0;
+
+    printf("Format of 'if' statement\nExample:\n");
+    printf("if(a<b) then(s=a);\n");
+    printf("if(a<b)then(s=a) else (s=b);\n\n");
+
+    printf("Enter the statement:\n");
+
+    scanf("%59[^\n]", stmt);
+
+    i = extract(stmt, i, B) + 4;
+    i = extract(stmt, i, S1);
+
+    if (stmt[i + 1] == ';')
+    {
+        gen(B, S1, S2, flag);
+    }
+    else
+    {
+        flag = 1;
+        i += 4;
+
+        extract(stmt, i, S2);
+        gen(B, S1, S2, flag);
+    }
+
+    return 0;
+}
+
+
+
+command 
+
+
+gcc ifelse.c -o ifelse
+./ifelse
+
+output 
+
+Format of 'if' statement
+Example:
+if(a<b) then(s=a);
+if(a<b)then(s=a) else (s=b);
+
+Enter the statement:
+if(a<b)then(x=a);
+
+    if (a<b) goto 101
+    goto 102
+101:(x=a)
+102
