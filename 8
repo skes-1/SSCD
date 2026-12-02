@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <string.h>
 
@@ -34,6 +35,7 @@ int main()
             a[j + 1] = ' ';
 
             printf("\n%s\t%s\t%sid", stk, a, act);
+
             check();
         }
         else
@@ -44,6 +46,7 @@ int main()
             a[j] = ' ';
 
             printf("\n%s\t%s\t%ssymbols", stk, a, act);
+
             check();
         }
     }
@@ -114,14 +117,18 @@ void check()
 }
 
 
-commands 
+
+command 
 
 
-gcc 8.c -o 8
-./8
+
+sudo apt update
+sudo apt install gcc -y
+nano shift.c
 
 
 output 
+
 
 GRAMMAR is E->E+E
     E->E*E
@@ -130,11 +137,12 @@ GRAMMAR is E->E+E
 
 Enter input string:
 id+id
+
 stack    input       action
 
-id                  SHIFT->id
-E                   REDUCE TO E
-E+                  SHIFT->symbols
-E+id                SHIFT->id
-E+E                 REDUCE TO E
-E                   REDUCE TO E
+id       +id         SHIFT->id
+E        +id         REDUCE TO E
+E+       id          SHIFT->symbols
+E+id                 SHIFT->id
+E+E                  REDUCE TO E
+E                    REDUCE TO E
