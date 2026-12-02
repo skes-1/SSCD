@@ -1,0 +1,118 @@
+
+%{
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct node {
+    char data;
+    struct node *left, *right;
+};
+
+struct node *root;
+
+struct node* newnode(char data, struct node *l, struct node *r)
+{
+    struct node *p = malloc(sizeof(struct node));
+    p->data = data;
+    p->left = l;
+    p->right = r;
+    return p;
+}
+
+void preorder(struct node *p)
+{
+    if(p) {
+        printf("%c ", p->data);
+        preorder(p->left);
+        preorder(p->right);
+    }
+}
+
+int yylex();
+void yyerror(char *s);
+%}
+
+%union {
+    struct node *p;
+}
+
+%token <p> ID
+%type <p> E T F
+
+%%
+
+S : E { root = $1; }
+  ;
+
+E : E '+' T { $$ = newnode('+', $1, $3); }
+  | T       { $$ = $1; }
+  ;
+
+T : T '*' F { $$ = newnode('*', $1, $3); }
+  | F       { $$ = $1; }
+  ;
+
+F : '(' E ')' { $$ = $2; }
+  | ID        { $$ = $1; }
+  ;
+
+%%
+
+int yylex()
+{
+    char c = getchar();
+
+    if(c == 'i') {
+        getchar();
+        yylval.p = newnode('i', NULL, NULL);
+        return ID;
+    }
+
+    if(c == '+' || c == '*' || c == '(' || c == ')')
+        return c;
+
+    if(c == '\n' || c == EOF)
+        return 0;
+
+    return c;
+}
+
+void yyerror(char *s)
+{
+    printf("Invalid expression\n");
+}
+
+int main()
+{
+    printf("Enter expression: ");
+
+    if(yyparse() == 0) {
+        printf("Expression accepted\n");
+        printf("AST Preorder: ");
+        preorder(root);
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+
+command 
+
+sudo apt install bison gcc -y
+nano ast.y
+bison -dy ast.y
+gcc y.tab.c -o ast
+./ast
+
+
+
+output 
+
+
+Enter expression:
+i+i*i
+Expression accepted
+AST Preorder: + i * i i
