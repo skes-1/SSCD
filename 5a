@@ -11,7 +11,8 @@ int yyerror(const char *s);
 
 %%
 
-S : T '\n' { printf("valid"); exit(0); }
+S : T '\n'
+    { printf("valid"); exit(0); }
   ;
 
 T :
@@ -24,12 +25,12 @@ int yylex(void)
 {
     int c;
 
-    while ((c = getchar()) == ' ');
+    while((c=getchar())==' ');
 
-    if (c == 'a')
+    if(c=='a')
         return ta;
 
-    if (c == 'b')
+    if(c=='b')
         return tb;
 
     return c;
@@ -47,11 +48,10 @@ int yyerror(const char *s)
     return 0;
 }
 
-
 command 
 
 yacc 5a.y
-cc y.tab.c
+gcc y.tab.c -o out
 ./a.out
 
 
