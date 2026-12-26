@@ -1,20 +1,21 @@
-
 %{
 #include <stdio.h>
 %}
 
 %%
-[01]+ {
-    int z = 0, o = 0;
 
-    for(int i = 0; yytext[i] != '\0'; i++) {
-        if(yytext[i] == '0')
+[^01\n]+ {
+    int z=0,o=0;
+
+    for(int i=0; yytext[i]!='\0'; i++)
+    {
+        if(yytext[i]=='0')
             z++;
         else
             o++;
     }
 
-    if(z % 2 == 0 && o % 2 == 0)
+    if(z%2==0 && o%2==0)
         printf("Accepted: Even number of 0s and even number of 1s\n");
     else
         printf("Rejected: Number of 0s or 1s is odd\n");
@@ -23,13 +24,16 @@
 .* {
     printf("Invalid string\n");
 }
+
 %%
 
-int yywrap() {
+int yywrap()
+{
     return 1;
 }
 
-int main() {
+int main()
+{
     printf("Enter a string containing only 0 and 1: ");
     yylex();
     return 0;
@@ -38,12 +42,9 @@ int main() {
 
 command 
 
-
-sudo apt install flex gcc -y
-nano even.l
-flex even.l
-gcc lex.yy.c -o even
-./even
+lex even.l
+gcc lex.yy.c -o out 
+./out
 
 
 
