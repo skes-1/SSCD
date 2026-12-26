@@ -8,15 +8,18 @@ DIGIT [0-9]
 USCORE [_]
 
 %%
-({LETTER}|{USCORE})({LETTER}|{DIGIT}|{USCORE})* { count++; }
-.|\n                   {}
+({LETTER}|{USCORE})({LETTER}|{DIGIT}|{USCORE})*
+{
+    count++;
+}
+.|\n {}
 %%
 
 int main()
 {
     yyin = fopen("ex.txt", "r");
 
-    if (yyin == NULL)
+    if(yyin == NULL)
     {
         printf("File not found\n");
         return 1;
@@ -34,7 +37,7 @@ int main()
 command 
 
 lex 2B.l
-cc lex.yy.c -ll
+gcc lex.yy.c -ll -o out
 ./a.out
 
 output 
