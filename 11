@@ -122,8 +122,8 @@ int main()
 command 
 
 
-gcc operator.c -o operator
-./operator
+gcc operator.c -o out
+./out
 
 
 output 
