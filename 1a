@@ -1,34 +1,36 @@
 %{
 int cc=0,wc=0,sc=0,lc=0;
 %}
+
 %%
-[	]{sc++;cc++;}
-[ ^ \t\n ]+
-{wc++;cc+=yyleng;} [ \n ] {lc++;cc++;}
-[ \t ] {sc+=8;cc++;}
+[ ]       {sc++;cc++;}
+[^ \t\n]+ {wc++;cc+=yyleng;}
+[\n]      {lc++;cc++;}
+[\t]      {sc+=8;cc++;}
 %%
+
 int main()
 {
-char fname[20];
-printf(“Enter a filename:\n”); scanf(“%s”,fname); yyin=fopen(fname,"r"); yylex();
-fclose(yyin);
-printf("The no.of characters = %d\n",cc); printf("The no.of spaces = %d\n",sc); printf("The no.of words = %d\n",wc);
+    char fname[20];
+    printf("Enter a filename:\n");
+    scanf("%s",fname);
+    yyin=fopen(fname,"r");
+    yylex();
+    fclose(yyin);
+
+    printf("The no.of characters = %d\n",cc);
+    printf("The no.of spaces = %d\n",sc);
+    printf("The no.of words = %d\n",wc);
 }
 
-
-COMMAND 
-
-gedit 1a.l 
+gedit 1a.l
 lex 1a.l
-gcc lex.yy.c -ll
+gcc lex.yy.c -ll -o out 
 ./a.out
-
-OUTPUT 
 
 Enter a filename:
 input.txt
-
 The no of characters = 10
 The no of spaces = 1
 The no of lines = 1
-The no of words = 2
+The no of word = 2
