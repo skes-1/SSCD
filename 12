@@ -83,8 +83,8 @@ commands
 
 
 
-sudo apt update
-sudo apt install build-essential -y
+gcc machinecode.c -o out
+./out
 
 
 
