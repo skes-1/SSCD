@@ -23,7 +23,7 @@ int main()
 COMMAND
 
 lex 1b.l
-cc lex.yy.c -ll
+gcc lex.yy.c -ll -o out
 ./a.out
 
 OUTPUT 
